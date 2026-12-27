@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* BN StudyMate Official Brand Palette */
+  --color-brand-50: #F5F0FF;
+  --color-brand-100: #EDE6FF;
+  --color-brand-200: #E9E1F2;
+  --color-brand-300: #C4B5FD;
+  --color-brand-400: #A78BFA;
+  --color-brand-500: #8B5CF6;
+  --color-brand-600: #7C3AED;
+  --color-brand-700: #6D28D9;
+  --color-brand-800: #5B21B6;
+  --color-brand-900: #4C1D95;
+  --color-brand-950: #241B35;
+
+  /* Harmonized Purple-Tinted Neutral Scale for Total UI Consistency */
+  --color-zinc-50: #FAF8FF;
+  --color-zinc-100: #F5F0FF;
+  --color-zinc-200: #E9E1F2;
+  --color-zinc-300: #D8CBE8;
+  --color-zinc-400: #9C91AB;
+  --color-zinc-500: #756B82;
+  --color-zinc-600: #5E536E;
+  --color-zinc-700: #463A58;
+  --color-zinc-800: #322745;
+  --color-zinc-900: #241B35;
+  --color-zinc-950: #181026;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F0FF;
+    color: #241B35;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F0FF;
+    color: #241B35;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #241B35;
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  input, textarea, select {
+    color: #241B35;
+    border-color: #E9E1F2;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #6D28D9;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle lavender scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CBE8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A78BFA;
+}

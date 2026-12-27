@@ -1,0 +1,6 @@
+{
+  "name": "BN StudyMate",
+  "description": "BN StudyMate by BN Digital Hub — Plan smarter. Study consistently. Achieve more. An academic accountability platform for JAMB/UTME candidates and university students with personalized dashboards, study timetables, daily check-ins, focus timers, accountability partners, study groups, CBT practice, GPA tracking, and AI study assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

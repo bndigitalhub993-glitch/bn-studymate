@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#6D28D9"/>
+  <!-- Minimal Graduation Cap Accent -->
+  <path d="M256 76L340 112L256 148L172 112Z" fill="#A78BFA"/>
+  <rect x="332" y="112" width="10" height="42" rx="5" fill="#A78BFA"/>
+  <circle cx="337" cy="158" r="8" fill="#FFFFFF"/>
+  <!-- Geometric BN Monogram -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M112 184H194C217.5 184 233 198.5 233 221.5C233 237 224.5 249.5 210 254.5C228 260 239 274 239 293.5C239 318.5 221.5 334 195 334H112V184ZM142 209V245H186C197 245 203.5 238.5 203.5 227C203.5 215.5 197 209 186 209H142ZM142 271V309H190C202 309 209.5 301.5 209.5 290C209.5 278.5 202 271 190 271H142Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M266 184H296L370 286V184H400V334H370L296 232V334H266V184Z"
+    fill="#FFFFFF"
+  />
+  <!-- Subtle Open Book Base -->
+  <path d="M249 418C210 391 162 385 114 396V366C164 357 214 365 249 394V418Z" fill="#A78BFA"/>
+  <path d="M263 418C302 391 350 385 398 396V366C348 357 298 365 263 394V418Z" fill="#A78BFA"/>
+  <rect x="251" y="388" width="10" height="34" rx="5" fill="#FFFFFF"/>
+</svg>

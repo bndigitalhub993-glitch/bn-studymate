@@ -1,0 +1,411 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile containing PII (email), academic track configuration, role, subscription tier, privacy preferences, and cumulative accountability stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "category": { "type": "string", "enum": ["jamb", "university", ""] },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "onboardingComplete": { "type": "boolean" },
+        "jamb": { "type": "object" },
+        "university": { "type": "object" },
+        "privacy": { "type": "object" },
+        "streakDays": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastCheckinDate": { "type": "string", "maxLength": 16 },
+        "totalStudyMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "plan", "onboardingComplete", "streakDays", "longestStreak", "totalStudyMinutes", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII opt-in directory profile for accountability partner discovery and optional leaderboards.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["jamb", "university"] },
+        "institution": { "type": "string", "maxLength": 140 },
+        "courseOfStudy": { "type": "string", "maxLength": 140 },
+        "examYearOrLevel": { "type": "string", "maxLength": 40 },
+        "studyInterests": { "type": "array" },
+        "availableHoursPerDay": { "type": "number" },
+        "discoverable": { "type": "boolean" },
+        "showOnLeaderboards": { "type": "boolean" },
+        "streakDays": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "category", "discoverable", "showOnLeaderboards", "streakDays", "totalStudyMinutes", "updatedAt"]
+    },
+    "ScheduleSession": {
+      "title": "ScheduleSession",
+      "description": "Individual study timetable block belonging to a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dayOfWeek": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+        "startTime": { "type": "string", "maxLength": 8 },
+        "durationMinutes": { "type": "integer" },
+        "type": { "type": "string", "enum": ["study", "revision", "assignment", "exam-prep", "lecture", "rest"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "completed": { "type": "boolean" },
+        "missed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "dayOfWeek", "startTime", "durationMinutes", "type", "priority", "completed", "missed", "createdAt", "updatedAt"]
+    },
+    "AcademicGoal": {
+      "title": "AcademicGoal",
+      "description": "Measurable academic target tracked by the student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "targetValue": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "dueDate": { "type": "string", "maxLength": 16 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "targetValue", "currentValue", "unit", "completed", "createdAt", "updatedAt"]
+    },
+    "DailyCheckin": {
+      "title": "DailyCheckin",
+      "description": "Daily accountability report submitted by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16 },
+        "plannedWork": { "type": "string", "maxLength": 1200 },
+        "completedWork": { "type": "string", "maxLength": 1200 },
+        "hoursStudied": { "type": "number" },
+        "goalsAchieved": { "type": "string", "maxLength": 800 },
+        "blockers": { "type": "string", "maxLength": 800 },
+        "tomorrowPlan": { "type": "string", "maxLength": 800 },
+        "completionRate": { "type": "number" },
+        "recoveryMode": { "type": "boolean" },
+        "recoveryNote": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "plannedWork", "completedWork", "hoursStudied", "completionRate", "recoveryMode", "createdAt"]
+    },
+    "FocusSessionRecord": {
+      "title": "FocusSessionRecord",
+      "description": "Completed Pomodoro or custom deep-focus study session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["pomodoro-25", "deep-50", "custom"] },
+        "durationMinutes": { "type": "integer" },
+        "completedAtDate": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "mode", "durationMinutes", "completedAtDate", "createdAt"]
+    },
+    "UniversityCourse": {
+      "title": "UniversityCourse",
+      "description": "University course entry with credit units, CA/exam scores, and grade.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "creditUnits": { "type": "integer" },
+        "semester": { "type": "string", "maxLength": 40 },
+        "caScore": { "type": "number" },
+        "examScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "gradeLetter": { "type": "string", "maxLength": 6 },
+        "examDate": { "type": "string", "maxLength": 16 },
+        "lectureSchedule": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "title", "creditUnits", "totalScore", "gradeLetter", "createdAt", "updatedAt"]
+    },
+    "AssignmentItem": {
+      "title": "AssignmentItem",
+      "description": "University assignment deadline and status tracker.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dueDate": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "submitted"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "dueDate", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "AcademicNote": {
+      "title": "AcademicNote",
+      "description": "Personal study note authored by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "title", "content", "createdAt", "updatedAt"]
+    },
+    "JambTopic": {
+      "title": "JambTopic",
+      "description": "Topic-by-topic preparation status for JAMB/UTME candidates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["not-started", "in-progress", "mastered", "needs-review"] },
+        "confidence": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "status", "confidence", "updatedAt"]
+    },
+    "CbtQuestion": {
+      "title": "CbtQuestion",
+      "description": "Question bank item clearly tagged as verified-past, original-practice, or ai-generated.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "question": { "type": "string", "maxLength": 1200 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "sourceType": { "type": "string", "enum": ["verified-past", "original-practice", "ai-generated"] },
+        "yearLabel": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "topic", "question", "options", "correctIndex", "explanation", "sourceType", "createdBy", "createdAt"]
+    },
+    "CbtAttempt": {
+      "title": "CbtAttempt",
+      "description": "Recorded CBT practice or mock examination score.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["subject-practice", "mock-exam"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "date": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "mode", "score", "totalQuestions", "percentage", "durationSeconds", "date", "createdAt"]
+    },
+    "Partnership": {
+      "title": "Partnership",
+      "description": "Accountability partnership request or active connection between two students.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "maxLength": 128 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 80 },
+        "recipientName": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["jamb", "university"] },
+        "sharedGoal": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "ended"] },
+        "lastEncouragement": { "type": "string", "maxLength": 400 },
+        "lastCheckinNote": { "type": "string", "maxLength": 400 },
+        "memberIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "recipientId", "requesterName", "recipientName", "category", "sharedGoal", "status", "memberIds", "createdAt", "updatedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Academic community group for collaborative accountability.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "enum": ["jamb", "university", "both"] },
+        "subject": { "type": "string", "maxLength": 80 },
+        "institution": { "type": "string", "maxLength": 140 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberCount": { "type": "integer" },
+        "weeklyTargetHours": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "category", "subject", "ownerId", "memberCount", "weeklyTargetHours", "createdAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership record inside a study group subcollection.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "moderator", "member"] },
+        "hoursThisWeek": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "displayName", "role", "hoursThisWeek", "joinedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Discussion message posted by a verified group member.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "GroupChallenge": {
+      "title": "GroupChallenge",
+      "description": "Weekly study target or challenge organized inside a study group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "targetDescription": { "type": "string", "maxLength": 400 },
+        "endDate": { "type": "string", "maxLength": 16 },
+        "completedByCount": { "type": "integer" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "title", "targetDescription", "endDate", "completedByCount", "createdBy", "createdAt"]
+    },
+    "LearningResource": {
+      "title": "LearningResource",
+      "description": "Authorized study material entry in the digital library.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 800 },
+        "category": { "type": "string", "enum": ["jamb", "university", "both"] },
+        "subject": { "type": "string", "maxLength": 80 },
+        "institution": { "type": "string", "maxLength": 140 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "format": { "type": "string", "maxLength": 32 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "sourceAttribution": { "type": "string", "maxLength": 200 },
+        "rightsConfirmed": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploaderName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "subject", "format", "rightsConfirmed", "uploadedBy", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification addressed strictly to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 500 },
+        "kind": { "type": "string", "enum": ["reminder", "partner", "group", "challenge", "ai", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "kind", "read", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User safety or content moderation report reviewed by administrators.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["user", "group", "message", "resource", "question"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "PlatformAnnouncement": {
+      "title": "PlatformAnnouncement",
+      "description": "Admin broadcast announcement visible to authenticated users.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 1200 },
+        "audience": { "type": "string", "enum": ["all", "jamb", "university"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audience", "authorId", "createdAt"]
+    },
+    "BlockRecord": {
+      "title": "BlockRecord",
+      "description": "User-owned block entry hiding unwanted interactions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "blockedUserId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "blockedUserId", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server/admin-controlled marker granting administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "Private user account and academic profile" },
+    "/publicProfiles/{userId}": { "schema": { "$ref": "PublicProfile" }, "description": "Opt-in non-PII profile for partner matching" },
+    "/admins/{adminId}": { "schema": { "$ref": "AdminMarker" }, "description": "Trusted administrator marker documents" },
+    "/schedules/{scheduleId}": { "schema": { "$ref": "ScheduleSession" }, "description": "Student study timetable sessions" },
+    "/goals/{goalId}": { "schema": { "$ref": "AcademicGoal" }, "description": "Student academic goals" },
+    "/checkins/{checkinId}": { "schema": { "$ref": "DailyCheckin" }, "description": "Daily accountability check-ins" },
+    "/focusSessions/{sessionId}": { "schema": { "$ref": "FocusSessionRecord" }, "description": "Completed focus timer sessions" },
+    "/courses/{courseId}": { "schema": { "$ref": "UniversityCourse" }, "description": "University courses and grades" },
+    "/assignments/{assignmentId}": { "schema": { "$ref": "AssignmentItem" }, "description": "University assignments and deadlines" },
+    "/notes/{noteId}": { "schema": { "$ref": "AcademicNote" }, "description": "Personal study notes" },
+    "/jambTopics/{topicId}": { "schema": { "$ref": "JambTopic" }, "description": "JAMB syllabus topic mastery tracker" },
+    "/cbtQuestions/{questionId}": { "schema": { "$ref": "CbtQuestion" }, "description": "CBT question bank with clear source labeling" },
+    "/cbtAttempts/{attemptId}": { "schema": { "$ref": "CbtAttempt" }, "description": "Student CBT practice attempt history" },
+    "/partnerships/{partnershipId}": { "schema": { "$ref": "Partnership" }, "description": "Accountability partner requests and active links" },
+    "/studyGroups/{groupId}": { "schema": { "$ref": "StudyGroup" }, "description": "Study groups and communities" },
+    "/studyGroups/{groupId}/members/{memberId}": { "schema": { "$ref": "GroupMember" }, "description": "Group membership roster" },
+    "/studyGroups/{groupId}/messages/{messageId}": { "schema": { "$ref": "GroupMessage" }, "description": "Group discussion messages" },
+    "/studyGroups/{groupId}/challenges/{challengeId}": { "schema": { "$ref": "GroupChallenge" }, "description": "Group weekly challenges" },
+    "/resources/{resourceId}": { "schema": { "$ref": "LearningResource" }, "description": "Digital resource library catalog" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "AppNotification" }, "description": "Per-user notifications" },
+    "/reports/{reportId}": { "schema": { "$ref": "ModerationReport" }, "description": "Moderation reports for admin review" },
+    "/announcements/{announcementId}": { "schema": { "$ref": "PlatformAnnouncement" }, "description": "Platform announcements" },
+    "/blocks/{blockId}": { "schema": { "$ref": "BlockRecord" }, "description": "User block records" }
+  }
+}
